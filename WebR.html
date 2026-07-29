@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bubur Ayam Mang Opay</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --bg-color: #06101e;
+      --panel-bg: rgba(10, 20, 32, 0.95);
+      --neon-green: #00ff87;
+      --neon-red: #ff2a5f;
+      --neon-yellow: #ffcc00;
+      --neon-green-glow: rgba(0, 255, 135, 0.4);
+      --text-main: #e2f1e7;
+      --text-muted: #7f9993;
+      --border-color: rgba(0, 255, 135, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.4;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(6, 16, 30, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      padding: 10px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--neon-green);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      transition: 0.3s;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--neon-green);
+      text-shadow: 0 0 8px var(--neon-green-glow);
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 70px 0 30px 0;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-title span {
+      color: var(--neon-green);
+    }
+
+    .product-showcase-bar {
+      display: block;
+      margin-bottom: 25px;
+    }
+
+    .showcase-card {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .showcase-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .showcase-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(0deg, rgba(6, 16, 30, 0.95) 0%, rgba(6, 16, 30, 0) 100%);
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .showcase-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .showcase-tag {
+      font-size: 0.75rem;
+      background: var(--neon-green);
+      color: #000;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+
+    /* --- COMPACT HERO --- */
+    #hero {
+      padding-top: 80px;
+      padding-bottom: 20px;
+      text-align: center;
+      background: radial-gradient(circle, rgba(0,255,135,0.08) 0%, rgba(6,16,30,1) 80%);
+    }
+
+    .hero-content h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .hero-content h1 span {
+      color: var(--neon-green);
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .btn-cyber-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00ff87, #00b359);
+      color: #000;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      padding: 10px 22px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 15px var(--neon-green-glow);
+    }
+
+    .btn-cyber-action:hover {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 0 25px #fff;
+      transform: translateY(-2px);
+    }
+
+    /* --- CARD UI --- */
+    #menu {
+      padding: 10px 0 30px 0;
+    }
+
+    .valorant-frame {
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      padding: 15px;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0,0,0,0.8);
+      overflow: hidden;
+    }
+
+    .valorant-card-wrapper {
+      display: grid;
+      grid-template-columns: 200px 1fr 50px;
+      gap: 15px;
+      align-items: center;
+    }
+
+    /* Left Image & Badges */
+    .val-left {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      border-right: 1px solid rgba(0, 255, 135, 0.15);
+      padding-right: 10px;
+    }
+
+    .val-neon-bg {
+      position: absolute;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 8rem;
+      font-weight: 900;
+      color: rgba(0, 255, 135, 0.06);
+      user-select: none;
+      z-index: 1;
+    }
+
+    .val-img-container {
+      position: relative;
+      z-index: 2;
+      width: 170px;
+      height: 210px;
+    }
+
+    .val-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 2px solid var(--neon-green);
+      box-shadow: 0 0 15px var(--neon-green-glow);
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 88% 100%, 0 100%);
+    }
+
+    .badge-populer {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: var(--neon-red);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      z-index: 3;
+      letter-spacing: 1px;
+      box-shadow: 0 0 10px rgba(255, 42, 95, 0.8);
+    }
+
+    .val-middle {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .val-header-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .val-category {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      color: var(--neon-green);
+      letter-spacing: 2px;
+    }
+
+    .social-proof-stars {
+      color: var(--neon-yellow);
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .val-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0 8px 0;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .val-desc-box {
+      border: 1px solid var(--border-color);
+      background: rgba(0, 255, 135, 0.03);
+      padding: 8px 12px;
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    .val-desc-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    /* Stats Grid */
+    .val-abilities {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .val-ability-card {
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .val-ability-icon {
+      font-size: 1rem;
+      color: var(--neon-green);
+    }
+
+    .val-ability-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.6rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .val-action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .val-price-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .val-price-old {
+      font-size: 0.75rem;
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .val-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--neon-green);
+      line-height: 1;
+    }
+
+    .val-right-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      justify-content: center;
+      align-items: center;
+      border-left: 1px solid rgba(0, 255, 135, 0.15);
+      padding-left: 10px;
+    }
+
+    .val-thumb-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border-color);
+      padding: 2px;
+      transition: 0.3s;
+      overflow: hidden;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+      opacity: 0.4;
+      cursor: pointer;
+    }
+
+    .val-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .val-thumb-btn:hover, .val-thumb-btn.active {
+      opacity: 1;
+      border-color: var(--neon-green);
+      box-shadow: 0 0 10px var(--neon-green-glow);
+      transform: scale(1.05);
+    }
+
+    .menu-panel {
+      display: none;
+      animation: valFade 0.25s ease-in-out;
+    }
+
+    .menu-panel.active {
+      display: grid;
+    }
+
+    @keyframes valFade {
+      from { opacity: 0; transform: scale(0.99); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* FOOTER */
+    footer {
+      background: #02070d;
+      border-top: 1px solid var(--border-color);
+      text-align: center;
+      padding: 12px 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .showcase-card {
+        height: 160px;
+      }
+      .showcase-title {
+        font-size: 0.85rem;
+      }
+      .valorant-card-wrapper {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .val-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(0, 255, 135, 0.15);
+        padding-bottom: 10px;
+      }
+      .val-img-container {
+        width: 140px;
+        height: 160px;
+      }
+      .val-right-nav {
+        flex-direction: row;
+        border-left: none;
+        border-top: 1px solid rgba(0, 255, 135, 0.15);
+        padding-left: 0;
+        padding-top: 10px;
+        overflow-x: auto;
+        white-space: nowrap;
+        max-width: 100%;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">BUBUR AYAM <span>MANG OPAY</span></div>
+    <nav>
+      <a href="#hero">BERANDA</a>
+      <a href="#menu" class="active">MENU</a>
+      <a href="#kontak">KONTAK</a>
+    </nav>
+  </header>
+  <section id="hero">
+    <div class="hero-content">
+      <h1>SARAPAN RINGAN <span>NUTRISI LENGKAP</span></h1>
+      <p>Est.2012</p>
+    </div>
+  </section>
+  <section id="menu">
+    <div class="container">
+      
+      <!-- Single Banner Hero Showcase -->
+      <div class="product-showcase-bar">
+        <div class="showcase-card">
+          <img src="hero.png" alt="Bubur Ayam Mang Opay Special">
+          <div class="showcase-overlay">
+            <span class="showcase-title"></span>
+            <span class="showcase-tag">SPECIAL PROMO</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title">PILIH <span>MENU FAVORIT</span></h2>
+      
+      <div class="valorant-frame">
+        
+        <!-- MENU 1: BUBUR POLOS -->
+        <div id="val-menu-1" class="valorant-card-wrapper menu-panel active">
+          
+          <div class="val-left">
+            <div class="val-neon-bg">0</div>
+            <div class="val-img-container">
+              <img src="polos.jpg" alt="Bubur Polos" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// LIGHT & SIMPLE</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 4.8/5.0 (Pilihan Sarapan Ringan)</div>
+            </div>
+
+            <h1 class="val-title">BUBUR POLOS</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Kelembutan bubur yang kental berempah cocok untuk yang menyukai sarapan simpel dan hangat.</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-bowl-rice"></i></div>
+                <div class="val-ability-name">BUBUR LEMBUT</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-mortar-pestle"></i></div>
+                <div class="val-ability-name">BEREMPAH</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-seedling"></i></div>
+                <div class="val-ability-name">RINGAN</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-tag"></i></div>
+                <div class="val-ability-name">SUPER HEMAT</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 8.000</span>
+                <div class="val-price">Rp 5.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Bubur%20Polos%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> PESAN BUBUR POLOS
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+        <!-- MENU 2: ORIGINAL -->
+        <div id="val-menu-2" class="valorant-card-wrapper menu-panel">
+          
+          <div class="val-left">
+            <div class="val-neon-bg">V</div>
+            <div class="val-img-container">
+              <img src="original.jpg" alt="Bubur Original" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// CLASSIC FAVORITE</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 4.9/5.0 (200+ Terjual Hari Ini)</div>
+            </div>
+            
+            <h1 class="val-title">ORIGINAL</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Kehangatan bubur lembut dipadu gurihnya suwiran ayam, dan siraman kuah kuning rempah rahasia Mang Opay.</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="val-ability-name">AYAM SUWIR</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-mortar-pestle"></i></div>
+                <div class="val-ability-name">KALDU KUNING</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-cookie"></i></div>
+                <div class="val-ability-name">TOPING ORIGINAL</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-fire"></i></div>
+                <div class="val-ability-name">PORSI KENYANG</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 10.000</span>
+                <div class="val-price">Rp 8.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Bubur%20Original%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> PESAN SEKARANG
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+        <!-- MENU 3: SPESIAL TELUR AYAM -->
+        <div id="val-menu-3" class="valorant-card-wrapper menu-panel">
+          
+          <div class="val-left">
+            <div class="badge-populer" style="background:var(--neon-green); color:#000;">HIGH PROTEIN</div>
+            <div class="val-neon-bg">T</div>
+            <div class="val-img-container">
+              <img src="telur.jpg" alt="Spesial Telur Ayam" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// EXTRA PROTEIN</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 4.9/5.0 (Favorit Penambah Energi)</div>
+            </div>
+
+            <h1 class="val-title">SPESIAL TELUR AYAM</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Sajian porsi penuh stamina! Bubur gurih lezat dilengkapi suwiran ayam, topping lengkap, dan tambahan telur ayam rebus pilihan.</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-egg"></i></div>
+                <div class="val-ability-name">TELUR AYAM</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="val-ability-name">AYAM SUWIR</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-mortar-pestle"></i></div>
+                <div class="val-ability-name">KUAH REMPAH</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-bolt"></i></div>
+                <div class="val-ability-name">PENUH ENERGI</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 12.000</span>
+                <div class="val-price">Rp 11.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Bubur%20Spesial%20Telur%20Ayam%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> PESAN SPESIAL TELUR
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+        <!-- MENU 4: ATI AMPELA -->
+        <div id="val-menu-4" class="valorant-card-wrapper menu-panel">
+          
+          <div class="val-left">
+            <div class="badge-populer">BEST SELLER</div>
+            <div class="val-neon-bg">A</div>
+            <div class="val-img-container">
+              <img src="ati-ampela.jpg" alt="Bubur Ati Ampela" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// MOST WANTED</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 5.0/5.0 (Paling Cepat Habis!)</div>
+            </div>
+
+            <h1 class="val-title">ATI AMPELA</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Kombinasi nagih! Ati ampela empuk tanpa amis digoreng bumbu kuning istimewa. Sensasi gurih melimpah di setiap suapan.</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-stroopwafel"></i></div>
+                <div class="val-ability-name">ATI AMPELA</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="val-ability-name">AYAM SUWIR</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-pepper-hot"></i></div>
+                <div class="val-ability-name">BUMBU MERESAP</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-award"></i></div>
+                <div class="val-ability-name">TOP RATED</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 14.000</span>
+                <div class="val-price">Rp 12.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Bubur%20Ati%20Ampela%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> AMBIL PROMO SEKARANG
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+        <!-- MENU 5: SPESIAL KOMPLIT -->
+        <div id="val-menu-5" class="valorant-card-wrapper menu-panel">
+          
+          <div class="val-left">
+            <div class="badge-populer" style="background:var(--neon-yellow); color:#000;">RECOMMENDED</div>
+            <div class="val-neon-bg">K</div>
+            <div class="val-img-container">
+              <img src="komplit.jpg" alt="Bubur Komplit" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// KING SIZE</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 5.0/5.0 (Pilihan Utama Pelanggan)</div>
+            </div>
+
+            <h1 class="val-title">SPESIAL KOMPLIT</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Kepuasan maksimal! Ekstra ayam suwir, ati ampela, telur ayam rebus, dan GRATIS kerupuk. Kenyang mantap!</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-egg"></i></div>
+                <div class="val-ability-name">TELUR AYAM</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-stroopwafel"></i></div>
+                <div class="val-ability-name">ATI AMPELA</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-drumstick-bite"></i></div>
+                <div class="val-ability-name">EXTRA AYAM</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-gem"></i></div>
+                <div class="val-ability-name">FULL TOPPING</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 18.000</span>
+                <div class="val-price">Rp 15.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Bubur%20Spesial%20Komplit%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> MAU SPESIAL KOMPLIT
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+        <!-- MENU 6: PAKET KILOAN -->
+        <div id="val-menu-6" class="valorant-card-wrapper menu-panel">
+          
+          <div class="val-left">
+            <div class="val-neon-bg">P</div>
+            <div class="val-img-container">
+              <img src="kilo.jpg" alt="Bubur Paket Kiloan" class="val-img">
+            </div>
+          </div>
+
+          <div class="val-middle">
+            <div class="val-header-info">
+              <div class="val-category">// ACARA & KELUARGA</div>
+              <div class="social-proof-stars"><i class="fas fa-star"></i> 4.9/5.0 (Hemat & Praktis)</div>
+            </div>
+
+            <h1 class="val-title">PAKET /KG</h1>
+            
+            <div class="val-desc-box">
+              <p class="val-desc-text">Solusi praktis syukuran & makan bersama keluarga. Kemasan higienis, bumbu dan topping dipisah rapi agar tetap segar!</p>
+            </div>
+
+            <div class="val-abilities">
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-box"></i></div>
+                <div class="val-ability-name">BOX HIGIENIS</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-users"></i></div>
+                <div class="val-ability-name">MULTI PORSI</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-utensils"></i></div>
+                <div class="val-ability-name">TOPPING DIPISAH</div>
+              </div>
+              <div class="val-ability-card">
+                <div class="val-ability-icon"><i class="fas fa-wallet"></i></div>
+                <div class="val-ability-name">LEBIH HEMAT</div>
+              </div>
+            </div>
+
+            <div class="val-action-bar">
+              <div class="val-price-group">
+                <span class="val-price-old">Rp 175.000</span>
+                <div class="val-price">Rp 150.000</div>
+              </div>
+              <a href="https://api.whatsapp.com/send?phone=6285724113767&text=Halo%20Mang%20Opay,%20saya%20mau%20pesan%20Paket%20Kiloan%20sekarang!" target="_blank" class="btn-cyber-action">
+                <i class="fab fa-whatsapp"></i> PESAN PAKET JUMBO
+              </a>
+            </div>
+          </div>
+
+          <div class="val-right-nav">
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-1')">
+              <img src="polos.jpg" alt="Polos">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-2')">
+              <img src="original.jpg" alt="Original">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-3')">
+              <img src="telur.jpg" alt="Spesial Telur">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-4')">
+              <img src="ati-ampela.jpg" alt="Ati Ampela">
+            </button>
+            <button class="val-thumb-btn" onclick="switchValMenu(event, 'val-menu-5')">
+              <img src="komplit.jpg" alt="Komplit">
+            </button>
+            <button class="val-thumb-btn active" onclick="switchValMenu(event, 'val-menu-6')">
+              <img src="kilo.jpg" alt="Paket KG">
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Bubur Ayam Mang Opay - Area Cileunyi, Bandung</p>
+  </footer>
+
+  <script>
+    function switchValMenu(evt, targetId) {
+      const panels = document.querySelectorAll(".menu-panel");
+      panels.forEach(panel => panel.classList.remove("active"));
+      document.getElementById(targetId).classList.add("active");
+    }
+  </script>
+</body>
+</html>
